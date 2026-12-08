@@ -14,35 +14,31 @@ Zhen Zheng
 
 ## 2. Project Description
 
-Air travel is typically used for journeys or missions where timeliness is critical; consequently, delays or cancellations often entail significant costs. This project will investigate whether information available at booking time can be used to predict if a flight departing from Boston Logan International Airport will arrive late. By comparing several prediction methods and examining when errors occur, we aim to provide passengers with data-driven, booking time on-time performance predictions, enabling them to plan their onward travel accordingly and minimize potential disruptions. Given the multitude of factors contributing to flight delays, our initial efforts will focus on flight route information such as destination, departure time and historical climate conditions at Boston Logan International Airport (BOS). Subsequently, we will evaluate the model's predictive performance and consider incorporating additional influencing factors in later stage of the project.
+Flight delays and cancellations can disrupt travel plans and create substantial costs for passengers. This project studies whether information about a scheduled flight and weather conditions can help identify these disruptions before departure. We focus on domestic flights departing from Boston Logan International Airport and model arrival delays and cancellations as two separate binary classification tasks.
 
-We plan to complete the main analysis over eight weeks, followed by preparation of the final report and presentation.
+We first evaluate models using airline, destination, month, day of week, and scheduled departure hour. For delay prediction, we also examine historical BOS weather frequencies. These experiments represent a booking-time-oriented setting, subject to assumptions about when the schedule and historical information were available. We then extend the analysis to a six-hour pre-departure setting by adding airport forecasts available by that cutoff. The final test-set models include these forecast features and therefore represent six-hour pre-departure prediction.
 
-- **Weeks 1–2:** Download BTS flight records and IEM weather observations. Check data availability, field definitions, and the proportion of canceled flights.
-- **Weeks 3–4:** Clean the data, prepare separate delay and cancellation datasets, and construct historical weather features. 
-- **Weeks 5–6:** Train logistic regression and decision tree models using 2020–2024 data. Use 2025 data for validation and parameter selection. 
-- **Weeks 7–8:** Refit the selected models using 2020–2025 data and evaluate them on 2026/1-7 flights. Analyze errors and look for reasons.
-- **Early December:** Finalize the reproducible code, README report, visualizations, tests, and recorded presentation for submission by December 9.
+The completed analysis follows a chronological workflow: data collection and cleaning, feature construction, model training on 2022–2024 flights, validation on 2025 flights, final refitting on 2022–2025 data, and evaluation on January–July 2026 flights.
 
-Potential challenges include missing data, unequal numbers of delayed and non-delayed flights, and changes in flight patterns across years. Flights during the COVID-19 pandemic may differ from those in later years, which could affect predictions on the test set. Historical climate summaries also cannot capture unexpected weather events. We will consider these limitations when interpreting model performance and discussing how useful the predictions may be for passengers.
+The main challenges are class imbalance, incomplete information about individual flights, and changes in conditions across years. Historical weather describes typical patterns rather than unexpected events, while forecasts provide more timely but still imperfect information. We therefore examine precision, recall, and F1 alongside accuracy and interpret the results as evidence of predictive value with substantial remaining limitations.
 
 ## 3. Project Goals
 
 ### 3.1 Research Question
 
-Can information available at booking time, including airline, destination, scheduled departure date and time, day of the week, flight distance, and historical weather summaries for Boston Logan International Airport, be used to predict whether a flight departing from BOS will arrive at least 15 minutes late or cancelled?
+Can information available at booking time, including airline... 开始	How well can schedule information predict arrival delays of at least 15 minutes and cancellations for flights departing from BOS? Does historical weather improve delay prediction, and do forecasts available six hours before departure improve either prediction task?
 
 ### 3.2 Specific and Measurable Objectives
 
 Specifically, we aim to:
 
-1. Develop classification models to predict whether a flight departing from BOS will arrive at least 15 minutes late using information available at booking time.
+1. Develop separate binary classifiers for arrival delays of at least 15 minutes and flight cancellations, distinguishing schedule-based prediction from six-hour pre-departure prediction.
+   
+2. Compare logistic regression and decision tree classifiers using accuracy, precision, recall, and F1, with model settings selected using validation performance.
+   
+3. Evaluate the incremental contribution of historical weather to delay prediction and six-hour TAF forecasts to delay and cancellation prediction.
 
-2. Compare logistic regression and decision tree models and evaluate their predictive performance using model evaluation methods covered in the course.
-
-3. Evaluate whether historical weather summaries provide additional predictive value when added to flight and calendar features.
-
-4. Test the models on chronologically later flight data and examine prediction errors across airlines, destinations, months, and scheduled departure times.
+5. 4. Evaluate the models on chronologically later flights and examine how classification thresholds change the trade-off between precision and recall.
 
 ## 4. Data Collection Plan 
 ### 4.1 BTS Flight data
