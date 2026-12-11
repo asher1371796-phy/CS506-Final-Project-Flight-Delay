@@ -65,12 +65,11 @@ weather_folder.mkdir(parents=True, exist_ok=True)
 # Same download as the BOS weather above, repeated for each station and year.
 history_folder = weather_folder / "history"
 history_folder.mkdir(parents=True, exist_ok=True)
-stations = {"BOS": "MA_ASOS", "DCA": "VA_ASOS", "LGA": "NY_ASOS",
-            "JFK": "NY_ASOS", "ORD": "IL_ASOS", "PHL": "PA_ASOS"}
+stations = {"BOS": "MA_ASOS"}
 
 for station, network in stations.items():
-    # Local midnight on January 1 is 06:00 UTC in Chicago and 05:00 at the other stations.
-    midnight = "06:00:00Z" if station == "ORD" else "05:00:00Z"
+    # BOS local midnight on January 1 is 05:00 UTC.
+    midnight = "05:00:00Z"
     for year in range(1999, 2027):
         save_path = history_folder / f"{station}_{year}.csv"
         if save_path.exists():
@@ -81,7 +80,7 @@ for station, network in stations.items():
         # Wind, visibility, the weather report text, and cloud cover/height at four layers.
         history_url += "&data=tmpf,relh,sknt,gust,vsby,metar,skyc1,skyl1,skyc2,skyl2,skyc3,skyl3,skyc4,skyl4"
         if year == 2026:
-            august_midnight = "05:00:00Z" if station == "ORD" else "04:00:00Z"
+            august_midnight = "04:00:00Z"
             history_url += f"&sts={year}-01-01T{midnight}&ets=2026-08-01T{august_midnight}"
         else:
             history_url += f"&sts={year}-01-01T{midnight}&ets={year + 1}-01-01T{midnight}"
