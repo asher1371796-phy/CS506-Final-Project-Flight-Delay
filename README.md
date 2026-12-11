@@ -2,7 +2,7 @@
 
 We study whether flight schedules and weather information can help predict arrival delays and cancellations for domestic flights departing from Boston Logan International Airport (BOS).
 
-[Watch the presentation](VIDEO_URL)
+[Watch the presentation](https://youtu.be/cVJVDH-_V-c)
 
 ## How to Build and Run
 
