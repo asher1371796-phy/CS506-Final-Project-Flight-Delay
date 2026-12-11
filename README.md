@@ -88,3 +88,38 @@ The input features will consist only of information that would be available at b
 
 
 
+
+
+## Model Selection — 2025 Validation
+
+### Logistic Regression Class Weight Comparison
+
+![Logistic regression class weight comparison](figures/01_logistic_class_weight_comparison.png)
+
+Balanced class weights increased recall from 0.026 to 0.588 and F1 from 0.048 to 0.431, while reducing accuracy and precision. This trade-off identifies substantially more delayed flights.
+
+### Decision Tree Maximum Depth Comparison
+
+![Decision tree maximum depth comparison](figures/02_decision_tree_depth_comparison.png)
+
+Among the tested depths, depth 5 achieved the highest validation F1 (0.3875), slightly above depth 8 (0.3864) and depth 3 (0.3793).
+
+### Weather Feature Comparison
+
+![Weather feature comparison](figures/03_weather_feature_comparison.png)
+
+Validation F1 increased from 0.4309 with schedule features to 0.4333 with historical climate and 0.4399 with the six-hour TAF forecast. The forecast supports prediction six hours before departure, not at booking time.
+
+## Final Model Evaluation — 2026 Test
+
+### Final Test Performance Metrics
+
+![Final test performance metrics](figures/2026_final_test_metrics.png)
+
+On 80,808 January–July 2026 flights, the final arrival-delay model at a 0.5 threshold achieved 62.81% accuracy, 35.41% precision, 63.86% recall, and an F1 of 0.4556.
+
+### Arrival Delay Confusion Matrix
+
+![Arrival delay confusion matrix](figures/04_arrival_delay_confusion_matrix.png)
+
+The model correctly identified 12,575 delayed flights and 38,178 flights without a delay of at least 15 minutes. It missed 7,118 delays and produced 22,937 false alerts.
