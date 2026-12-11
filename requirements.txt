@@ -1,0 +1,9 @@
+# Reproduction environment: Python 3.12.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+ipython
+ipykernel
+tzdata

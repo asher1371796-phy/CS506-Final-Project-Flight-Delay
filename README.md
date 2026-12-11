@@ -6,31 +6,53 @@ We study whether flight schedules and weather information can help predict arriv
 
 ## How to Build and Run
 
-Use Python 3 and a Jupyter-compatible environment. Install packages in the same Python environment used by the notebook. The Makefile commands also require GNU Make.
+Use **Python 3.12** for the reproduction environment. The direct dependencies are pinned in `requirements.txt`. The Makefile requires GNU Make. Windows users can use the Python commands below without installing Make.
+
+Clone the repository and enter its directory:
 
 ```bash
 git clone https://github.com/asher1371796-phy/CS506-Final-Project-Flight-Delay.git
 cd CS506-Final-Project-Flight-Delay
+```
+
+On Linux or macOS, create and activate a separate environment, then run:
+
+```bash
+python3.12 -m venv .venv-repro
+source .venv-repro/bin/activate
 make install
+make test
 make run
 ```
 
-`make install` installs the project dependencies. `make run` downloads the raw data, runs cleaning and modeling, and generates the model figures in that order. The downloader saves raw data in `Data/raw data` and skips files that already exist.
+On Windows PowerShell, the equivalent commands are:
 
-To run the notebooks manually, install the dependencies and download the data first:
-
-```bash
-python -m pip install -r requirements.txt
-python Raw_data_download.py
+```powershell
+py -3.12 -m venv .venv-repro
+.\.venv-repro\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-repro\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv-repro\Scripts\python.exe run_project.py
 ```
 
-Then run `Data_cleaning.ipynb` from top to bottom, followed by `Modeling.ipynb`.
+`make run` calls `run_project.py`, which runs these steps in order:
 
-Cleaning saves the datasets needed by modeling in `Data`. Model results and predictions stay in Python variables, including `validation_results`, `validation_thresholds`, `selected`, `test_results`, and `test_predictions`.
+1. Download raw data with `Raw_data_download.py`. Existing files in `Data/raw data` are reused.
+2. Run the code cells in `Data_cleaning.ipynb`, saving the cleaned datasets in `Data`.
+3. Run the code cells in `Modeling.ipynb` and generate the eight model figures in `figures`.
+4. Run `Data_visiualization.ipynb` and save the five EDA images in the repository root, matching the links in this report.
 
-Keep `generate_model_figures.py` beside `Modeling.ipynb`. The workflow calls its figure-generation function after model evaluation and saves eight PNGs in `figures` using the current results.
+The runner executes each notebook's Python cells in order using the current environment. It keeps model results in variables during the run, including `validation_results`, `validation_thresholds`, `selected`, `test_results`, and `test_predictions`. It does not export intermediate model results to CSV or rewrite the notebooks. The figure function uses those variables directly. Plots are saved without opening desktop windows during command-line runs.
 
-For the exploratory plots, open `Data_visiualization.ipynb`. Its path cell needs to point to the current project directory and `Data/actual_weather_2022_2025.csv`.
+To repeat only one stage after the required input data exists:
+
+| Stage | Make command | Python command |
+| --- | --- | --- |
+| Download | `make download` | `python run_project.py --stage download` |
+| Clean data | `make clean-data` | `python run_project.py --stage clean` |
+| Model and generate model figures | `make model` | `python run_project.py --stage model` |
+| Generate EDA figures | `make eda` | `python run_project.py --stage eda` |
+
+For interactive use, select the same environment as the notebook kernel. Run cleaning before modeling, and run the EDA notebook after cleaning. Keep the notebooks and `generate_model_figures.py` in the repository root, and open that folder as the working directory.
 
 ## 1. Group Members
 
@@ -249,8 +271,13 @@ Run the automated tests with:
 make test
 ```
 
-The tests check label filtering, chronological data splits, and weather availability rules. GitHub Actions runs the tests on pushes and pull requests. These checks use small test datasets and do not require downloading the full flight archive or retraining the models.
+The five tests in `tests/test_workflow.py` run the relevant code from the actual notebooks on small synthetic datasets. They check task-specific label filtering, train/validation/test date boundaries, the 120-minute actual-weather window, historical-weather year cutoffs, and the six-hour forecast cutoff and forecast expiry. They do not download data or fit models.
+
+The workflow in `.github/workflows/tests.yml` installs the dependencies and runs the same tests with Python 3.12 on Ubuntu for pushes and pull requests. It can also be started manually from the Actions tab. These tests check the data rules; they do not establish the reported full-data model scores.
+
+Without Make, run `python -m unittest discover -s tests -v` in the project environment.
 
 The notebooks also check unique flight IDs, one-to-one joins, historical-weather year cutoffs, duplicate weather hours, and forecast availability before the six-hour cutoff.
 
 To contribute, work on a branch and describe the change in a pull request. Run the tests, rerun any affected notebooks, and update the figures and README if the results change. Keep model and threshold selection on the validation set.
+
