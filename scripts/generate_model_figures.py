@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-OUTPUT = Path(__file__).resolve().parent / "figures"
+OUTPUT = Path(__file__).resolve().parent.parent / "figures"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
