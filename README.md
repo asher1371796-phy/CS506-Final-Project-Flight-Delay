@@ -6,7 +6,7 @@ We study whether flight schedules and weather information can help predict arriv
 
 ## How to Build and Run
 
-Use **Python 3.12** for the reproduction environment. The direct dependencies are pinned in `requirements.txt`. The Makefile requires GNU Make. Windows users can use the Python commands below without installing Make.
+Use **Python 3.12** for the reproduction environment. The required Python packages are listed in `requirements.txt`. The Makefile requires GNU Make. Windows users can use the Python commands below without installing Make.
 
 Clone the repository and enter its directory:
 
